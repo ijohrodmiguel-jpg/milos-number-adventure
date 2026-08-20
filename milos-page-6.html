@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Color and Count</title>
+<style>
+body{margin:0;background:#fffaf2;font-family:Arial,sans-serif;text-align:center;color:#754700}
+.page{max-width:1024px;margin:auto}
+.canva-page{width:100%;display:block}
+.activity{padding:25px 20px 35px}
+.palette{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:15px}
+.color-btn{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #754700;cursor:pointer}
+.pink{background:#ff4f9a}.yellow{background:#ffd84d}.blue{background:#55a8ff}.green{background:#75c96b}.purple{background:#a875e8}
+.flower-area{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:650px;margin:20px auto}
+.flower-card{padding:20px;border:3px solid #eadbd8;border-radius:16px;background:#fff;cursor:pointer}
+.flower-svg{width:90px;height:90px;display:block;margin:auto}
+.flower-shape{fill:#fff;stroke:#754700;stroke-width:3}
+.flower-card.selected{box-shadow:0 0 0 4px #c8a47c}
+.count{font-size:20px;font-weight:bold;margin:15px}
+.answer input{width:70px;padding:8px;font-size:20px;text-align:center}
+.btn,.next{background:#754700;color:#fff;border:0;padding:13px 25px;border-radius:10px;font-weight:bold;font-size:17px;cursor:pointer;margin:5px}
+.next{display:none;text-decoration:none}
+.message{min-height:28px;margin:12px;font-weight:bold}
+@media(max-width:650px){.flower-area{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.flower-area{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<img src="milos-page-6.png" alt="Color and Count" class="canva-page">
+
+<section class="activity">
+<h2>🎨 Color and Count Activity</h2>
+<p>Choose a color, click a flower to color it, then count your colored flowers.</p>
+
+<div class="palette">
+<span>Choose a color:</span>
+<button class="color-btn pink" aria-label="Pink" onclick="choose('#ff4f9a')"></button>
+<button class="color-btn yellow" aria-label="Yellow" onclick="choose('#ffd84d')"></button>
+<button class="color-btn blue" aria-label="Blue" onclick="choose('#55a8ff')"></button>
+<button class="color-btn green" aria-label="Green" onclick="choose('#75c96b')"></button>
+<button class="color-btn purple" aria-label="Purple" onclick="choose('#a875e8')"></button>
+</div>
+
+<div class="flower-area" id="flowers"></div>
+
+<div class="count">Flowers colored: <strong id="count">0</strong> / 4</div>
+<div class="answer">How many flowers did you color? <input id="answer" type="number" min="0" max="6"></div>
+
+<button class="btn" onclick="check()">CHECK ANSWER</button>
+<button class="btn" onclick="resetActivity()">RESET ACTIVITY</button>
+<div id="message" class="message"></div>
+<a href="milos-page-7.html" id="next" class="next">NEXT →</a>
+</section>
+</div>
+
+<script>
+let selected='#ff4f9a';
+let colored=new Array(6).fill(false);
+const area=document.getElementById('flowers');
+
+function flowerSVG(){
+  return `<svg class="flower-svg" viewBox="0 0 100 100" aria-hidden="true">
+    <path class="flower-shape" d="M50 42
+      C35 42 20 50 13 39
+      C6 28 17 17 29 20
+      C25 8 36 2 45 10
+      C50 14 50 20 50 25
+      C50 20 50 14 55 10
+      C64 2 75 8 71 20
+      C83 17 94 28 87 39
+      C80 50 65 42 50 42
+      C65 42 80 50 87 61
+      C94 72 83 83 71 80
+      C75 92 64 98 55 90
+      C50 86 50 80 50 75
+      C50 80 50 86 45 90
+      C36 98 25 92 29 80
+      C17 83 6 72 13 61
+      C20 50 35 42 50 42 Z"/>
+    <circle cx="50" cy="50" r="10" fill="#fff" stroke="#754700" stroke-width="3"/>
+  </svg>`;
+}
+
+function build(){
+  area.innerHTML='';
+  for(let i=0;i<6;i++){
+    const c=document.createElement('div');
+    c.className='flower-card';
+    c.innerHTML=flowerSVG();
+    c.onclick=()=>{
+      colored[i]=!colored[i];
+      c.classList.toggle('selected',colored[i]);
+      const flower=c.querySelector('.flower-shape');
+      flower.style.fill=colored[i]?selected:'#fff';
+      update();
+    };
+    area.appendChild(c);
+  }
+}
+
+function choose(c){selected=c}
+
+function update(){
+  document.getElementById('count').textContent=colored.filter(Boolean).length;
+}
+
+function check(){
+  const n=colored.filter(Boolean).length;
+  const a=document.getElementById('answer').value;
+  const m=document.getElementById('message');
+  const next=document.getElementById('next');
+
+  if(n!==4){
+    m.textContent='Remember: color exactly 4 flowers first! 🌸';
+    next.style.display='none';
+    return;
+  }
+  if(a===''){
+    m.textContent='Please enter your answer.';
+    next.style.display='none';
+    return;
+  }
+  if(Number(a)===4){
+    m.textContent='Excellent! You colored 4 flowers! 🎉🐒';
+    next.style.display='inline-block';
+  }else{
+    m.textContent='Almost! Count your colored flowers again. 😊';
+    next.style.display='none';
+  }
+}
+
+function resetActivity(){
+  colored=new Array(6).fill(false);
+  document.getElementById('answer').value='';
+  document.getElementById('message').textContent='';
+  document.getElementById('next').style.display='none';
+  build();
+  update();
+}
+
+build();
+update();
+</script>
+</body>
+</html>
