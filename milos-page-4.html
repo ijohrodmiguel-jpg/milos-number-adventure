@@ -1,1 +1,500 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Match the Numbers</title><style>body{margin:0;background:#fffaf2;font-family:Arial,sans-serif;text-align:center;color:#754700}.page{max-width:1000px;margin:auto;padding:20px}.milo{font-size:55px}h1{font-size:42px}.subtitle{font-size:22px;font-weight:bold}.headers,.game-row{display:grid;grid-template-columns:35% 65%;align-items:center}.headers{font-size:32px;font-weight:bold;margin:35px 0 10px}.game-row{min-height:115px;margin:8px 0}.number{display:inline-flex;width:70px;height:70px;background:#eadbd8;border-radius:12px;align-items:center;justify-content:center;font-size:38px;font-weight:bold;cursor:grab}.object-group{min-height:70px;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px;border-radius:12px;font-size:35px}.drag-over{background:#eadbd8;transform:scale(1.03)}.instructions{margin-top:25px;font-size:17px;font-weight:bold;line-height:1.5}.message{margin:20px;font-size:20px;font-weight:bold;min-height:30px}button{background:#754700;color:#fff;border:0;padding:12px 25px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}.next{display:none;margin-left:8px}</style></head><body><div class="page"><div class="milo">🐒</div><h1>MATCH THE NUMBERS!</h1><div class="subtitle">Match each number with the correct group of objects.</div><div class="headers"><div>Numbers</div><div>Object Groups</div></div><div class="game-row"><div><div class="number" draggable="true" data-number="1">1</div></div><div class="object-group" data-answer="2">🐰 🐰</div></div><div class="game-row"><div><div class="number" draggable="true" data-number="2">2</div></div><div class="object-group" data-answer="4">🌸 🌸 🌸 🌸</div></div><div class="game-row"><div><div class="number" draggable="true" data-number="3">3</div></div><div class="object-group" data-answer="5">🐟 🐟 🐟 🐟 🐟</div></div><div class="game-row"><div><div class="number" draggable="true" data-number="4">4</div></div><div class="object-group" data-answer="1">🐦</div></div><div class="game-row"><div><div class="number" draggable="true" data-number="5">5</div></div><div class="object-group" data-answer="3">🦋 🦋 🦋</div></div><div class="instructions">For the printable version:<br>Draw a line to match each number with the correct group.<br><br>For the interactive version:<br>Drag each number to the group with the same quantity.</div><div class="message" id="message"></div><button onclick="resetGame()">RESET ACTIVITY</button><button id="next" class="next" onclick="location.href='milos-page-5.html'">NEXT →</button></div><script>let dragged=null,matched=0;const nums=document.querySelectorAll('.number'),groups=document.querySelectorAll('.object-group');nums.forEach(n=>n.addEventListener('dragstart',()=>dragged=n));groups.forEach(g=>{g.addEventListener('dragover',e=>{e.preventDefault();g.classList.add('drag-over')});g.addEventListener('dragleave',()=>g.classList.remove('drag-over'));g.addEventListener('drop',e=>{e.preventDefault();g.classList.remove('drag-over');if(!dragged)return;if(dragged.dataset.number===g.dataset.answer){g.style.background='#dff1d5';dragged.style.visibility='hidden';matched++;document.getElementById('message').textContent=matched===5?'🎉 Great job! You matched all the numbers!':'✅ Correct! Keep going!';if(matched===5)document.getElementById('next').style.display='inline-block'}else document.getElementById('message').textContent='❌ Try again! Count the objects carefully.';dragged=null})});function resetGame(){matched=0;document.getElementById('message').textContent='';nums.forEach(n=>n.style.visibility='visible');groups.forEach(g=>g.style.background='');document.getElementById('next').style.display='none'}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Match the Numbers - Milo's Number Adventure</title>
+
+<style>
+    body {
+        margin: 0;
+        background-color: #fffaf2;
+        font-family: Arial, sans-serif;
+        color: #754700;
+        text-align: center;
+    }
+
+    .page {
+        width: 90%;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 38px;
+        margin: 10px 0 5px;
+    }
+
+    .subtitle {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 35px;
+    }
+
+    .milo {
+        font-size: 50px;
+    }
+
+    .headers {
+        display: grid;
+        grid-template-columns: 35% 65%;
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .game-row {
+        display: grid;
+        grid-template-columns: 35% 65%;
+        align-items: center;
+        min-height: 85px;
+    }
+
+    .number {
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 12px;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        transition: 0.2s;
+    }
+
+    .number:hover {
+        transform: scale(1.08);
+    }
+
+    .number.selected {
+        background-color: #eadbd7;
+        transform: scale(1.08);
+    }
+
+    .object-group {
+        min-height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 12px;
+        transition: 0.2s;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+    }
+
+    .object-group:hover {
+        background-color: #f3e5df;
+    }
+
+    .object-group.drag-over {
+        background-color: #eadbd7;
+        transform: scale(1.03);
+    }
+
+    .object-group.correct {
+        background-color: #dff1d5;
+    }
+
+    .object {
+        font-size: 35px;
+    }
+
+    .instructions {
+        margin-top: 25px;
+        font-size: 17px;
+        font-weight: bold;
+        line-height: 1.5;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        min-height: 30px;
+    }
+
+    button {
+        margin-top: 15px;
+        background-color: #754700;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    #nextButton {
+        display: none;
+        margin-left: 8px;
+    }
+
+    @media (max-width: 700px) {
+
+        .page {
+            width: 96%;
+            padding: 20px 10px;
+        }
+
+        .headers,
+        .game-row {
+            grid-template-columns: 30% 70%;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+        }
+
+        .number {
+            font-size: 25px;
+            padding: 12px 18px;
+        }
+
+        .object-group {
+            font-size: 28px;
+            min-height: 55px;
+        }
+
+        .instructions {
+            font-size: 15px;
+        }
+
+        .message {
+            font-size: 18px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="milo">🐒</div>
+
+    <h1>MATCH THE NUMBERS!</h1>
+
+    <div class="subtitle">
+        Match each number with the correct group of objects.
+    </div>
+
+    <div class="headers">
+        <div>Numbers</div>
+        <div>Object Groups</div>
+    </div>
+
+    <!-- NUMBER 1 -->
+    <div class="game-row">
+        <div>
+            <div class="number" draggable="true" data-number="1">1</div>
+        </div>
+
+        <div class="object-group" draggable="false" data-answer="2">
+            🐰 🐰
+        </div>
+    </div>
+
+    <!-- NUMBER 2 -->
+    <div class="game-row">
+        <div>
+            <div class="number" draggable="true" data-number="2">2</div>
+        </div>
+
+        <div class="object-group" draggable="false" data-answer="4">
+            🌸 🌸 🌸 🌸
+        </div>
+    </div>
+
+    <!-- NUMBER 3 -->
+    <div class="game-row">
+        <div>
+            <div class="number" draggable="true" data-number="3">3</div>
+        </div>
+
+        <div class="object-group" draggable="false" data-answer="5">
+            🐟 🐟 🐟 🐟 🐟
+        </div>
+    </div>
+
+    <!-- NUMBER 4 -->
+    <div class="game-row">
+        <div>
+            <div class="number" draggable="true" data-number="4">4</div>
+        </div>
+
+        <div class="object-group" draggable="false" data-answer="1">
+            🐦
+        </div>
+    </div>
+
+    <!-- NUMBER 5 -->
+    <div class="game-row">
+        <div>
+            <div class="number" draggable="true" data-number="5">5</div>
+        </div>
+
+        <div class="object-group" draggable="false" data-answer="3">
+            🦋 🦋 🦋
+        </div>
+    </div>
+
+    <div class="instructions">
+        For the printable version:<br>
+        Draw a line to match each number with the correct group.<br><br>
+
+        For the interactive version:<br>
+        <b>On a phone or tablet: Tap a number, then tap the matching group.</b><br>
+        On a computer: Drag each number to the correct group.
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <button onclick="resetGame()">
+        RESET ACTIVITY
+    </button>
+
+    <button id="nextButton" onclick="window.location.href='milos-page-5.html';">
+        NEXT →
+    </button>
+
+</div>
+
+<script>
+
+let draggedNumber = null;
+let selectedNumber = null;
+let matched = 0;
+
+const numbers = document.querySelectorAll(".number");
+const groups = document.querySelectorAll(".object-group");
+
+
+// ===============================
+// SELECT NUMBER BY TAP / CLICK
+// ===============================
+
+numbers.forEach(number => {
+
+    number.addEventListener("click", function() {
+
+        if (this.style.visibility === "hidden") {
+            return;
+        }
+
+        numbers.forEach(n => n.classList.remove("selected"));
+
+        selectedNumber = this;
+
+        this.classList.add("selected");
+
+        document.getElementById("message").textContent =
+            "Now tap the group with the same quantity.";
+    });
+
+});
+
+
+// ===============================
+// DRAG START FOR COMPUTER
+// ===============================
+
+numbers.forEach(number => {
+
+    number.addEventListener("dragstart", function() {
+
+        draggedNumber = this;
+        selectedNumber = this;
+
+        this.classList.add("selected");
+
+    });
+
+});
+
+
+// ===============================
+// OBJECT GROUP CLICK / TAP
+// ===============================
+
+groups.forEach(group => {
+
+    group.addEventListener("click", function() {
+
+        let numberToCheck = selectedNumber || draggedNumber;
+
+        if (!numberToCheck) {
+
+            document.getElementById("message").textContent =
+                "👆 First tap a number.";
+
+            return;
+        }
+
+        checkAnswer(numberToCheck, this);
+
+    });
+
+
+    // ===============================
+    // COMPUTER DRAG OVER
+    // ===============================
+
+    group.addEventListener("dragover", function(event) {
+
+        event.preventDefault();
+
+        this.classList.add("drag-over");
+
+    });
+
+
+    group.addEventListener("dragleave", function() {
+
+        this.classList.remove("drag-over");
+
+    });
+
+
+    // ===============================
+    // COMPUTER DROP
+    // ===============================
+
+    group.addEventListener("drop", function(event) {
+
+        event.preventDefault();
+
+        this.classList.remove("drag-over");
+
+        if (!draggedNumber) {
+            return;
+        }
+
+        checkAnswer(draggedNumber, this);
+
+        draggedNumber = null;
+
+    });
+
+});
+
+
+// ===============================
+// CHECK ANSWER
+// ===============================
+
+function checkAnswer(numberElement, groupElement) {
+
+    if (!numberElement) {
+        return;
+    }
+
+    const numberValue =
+        numberElement.getAttribute("data-number");
+
+    const correctAnswer =
+        groupElement.getAttribute("data-answer");
+
+
+    if (numberValue === correctAnswer) {
+
+        // Prevent double matching
+        if (numberElement.style.visibility === "hidden") {
+            return;
+        }
+
+        groupElement.classList.add("correct");
+
+        numberElement.style.visibility = "hidden";
+
+        numberElement.classList.remove("selected");
+
+        selectedNumber = null;
+
+        matched++;
+
+
+        if (matched === 5) {
+
+            document.getElementById("message").textContent =
+                "🎉 Great job! You matched all the numbers!";
+
+            document.getElementById("nextButton").style.display =
+                "inline-block";
+
+        } else {
+
+            document.getElementById("message").textContent =
+                "✅ Correct! Keep going!";
+
+        }
+
+    } else {
+
+        numberElement.classList.remove("selected");
+
+        selectedNumber = null;
+
+        document.getElementById("message").textContent =
+            "❌ Try again! Count the objects carefully.";
+
+    }
+
+}
+
+
+// ===============================
+// RESET GAME
+// ===============================
+
+function resetGame() {
+
+    matched = 0;
+
+    draggedNumber = null;
+    selectedNumber = null;
+
+    document.getElementById("message").textContent = "";
+
+    numbers.forEach(number => {
+
+        number.style.visibility = "visible";
+
+        number.classList.remove("selected");
+
+    });
+
+    groups.forEach(group => {
+
+        group.classList.remove("correct");
+
+        group.classList.remove("drag-over");
+
+    });
+
+    document.getElementById("nextButton").style.display =
+        "none";
+
+}
+
+</script>
+
+</body>
+</html>
