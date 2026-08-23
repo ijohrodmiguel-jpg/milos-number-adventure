@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,368 +15,316 @@
 body{
     margin:0;
     background:#fffaf2;
-    font-family:Arial,sans-serif;
     color:#754700;
+    font-family:Arial,sans-serif;
     text-align:center;
 }
 
 .page{
     width:100%;
-    max-width:1000px;
+    max-width:1024px;
     margin:auto;
     padding:20px;
 }
 
-/* ==============================
-   HEADER
-============================== */
+/* =========================
+   PRINTABLE PAGE IMAGE
+   ========================= */
 
-.monkey{
-    font-size:45px;
-    margin-bottom:5px;
+.page-image{
+    width:100%;
+    max-width:1024px;
+    height:auto;
+    display:block;
+    margin:0 auto 25px auto;
 }
 
-h1{
-    font-size:38px;
-    margin:5px 0 12px;
-}
+/* =========================
+   ACTIVITY TITLE
+   ========================= */
 
-.subtitle{
-    font-size:18px;
+.activity-title{
+    font-size:28px;
     font-weight:bold;
-    margin-bottom:30px;
+    margin:10px 0 5px;
 }
 
+.activity-subtitle{
+    font-size:16px;
+    margin-bottom:25px;
+}
 
-/* ==============================
-   DESKTOP / LAPTOP / TABLET
-============================== */
+/* =========================
+   DESKTOP / TABLET DRAG AREA
+   ========================= */
 
 .desktop-activity{
     display:block;
 }
 
 .match-board{
-    display:grid;
-    grid-template-columns:180px 1fr;
-    gap:60px;
-    max-width:700px;
+    max-width:760px;
     margin:0 auto;
 }
 
-.column-title{
-    font-size:24px;
+.board-head{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:40px;
+    font-size:20px;
     font-weight:bold;
-    margin-bottom:20px;
+    margin-bottom:15px;
 }
 
-
-/* NUMBERS */
-
-.number-list{
-    display:flex;
-    flex-direction:column;
-    gap:18px;
+.match-row{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:40px;
     align-items:center;
+    margin:12px 0;
 }
 
-.drag-number{
-    width:70px;
+/* NUMBER TO DRAG */
+
+.number-card{
+    width:58px;
     height:58px;
-
-    background:#eadbd8;
+    margin:auto;
     border-radius:10px;
-
+    background:#e9dcd8;
     display:flex;
-    align-items:center;
     justify-content:center;
-
-    font-size:27px;
+    align-items:center;
+    font-size:25px;
     font-weight:bold;
-
     cursor:grab;
-
     user-select:none;
-    -webkit-user-select:none;
-
     touch-action:none;
-
-    transition:transform .15s,
-               background .15s;
 }
 
-.drag-number:hover{
-    transform:scale(1.05);
+.number-card:active{
+    cursor:grabbing;
 }
 
-.drag-number.dragging{
-    opacity:.7;
-    transform:scale(1.12);
-    z-index:1000;
-}
+/* OBJECT DROP BOX */
 
-.drag-number.correct{
-    background:#68c86d;
-    color:white;
-    cursor:default;
-}
-
-
-/* OBJECT GROUPS */
-
-.group-list{
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-}
-
-.object-group{
-    min-height:58px;
-
-    background:white;
-
-    border:2px solid transparent;
+.drop-zone{
+    min-height:65px;
+    border:2px solid #68c86b;
     border-radius:10px;
-
+    background:#f0fff0;
     display:flex;
     align-items:center;
     justify-content:center;
-
-    padding:7px 15px;
-
-    font-size:30px;
-
-    user-select:none;
-    -webkit-user-select:none;
-
-    transition:
-        background .2s,
-        border .2s,
-        transform .2s;
+    gap:12px;
+    font-size:28px;
+    transition:0.15s;
 }
 
-.object-group.drop-target{
-    border-color:#754700;
-    background:#fff3d6;
+.drop-zone.hover{
+    background:#d7f5d8;
+    transform:scale(1.02);
 }
 
-.object-group.correct{
-    background:#d9f4dc;
-    border-color:#60b867;
+.drop-zone.correct{
+    background:#bdeabd;
+    border-color:#43a047;
 }
 
-.object{
-    margin:0 3px;
+.drop-zone.wrong{
+    background:#ffd1d1;
+    border-color:#e57373;
 }
 
+/* DRAGGING COPY */
 
-/* INSTRUCTIONS */
+.drag-copy{
+    position:fixed;
+    z-index:9999;
+    pointer-events:none;
+    width:58px;
+    height:58px;
+    border-radius:10px;
+    background:#68c86b;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   INSTRUCTIONS
+   ========================= */
 
 .instructions{
-    margin-top:28px;
-
-    font-weight:bold;
-    font-size:16px;
-
+    margin:25px auto 15px;
+    max-width:700px;
+    font-size:15px;
     line-height:1.5;
 }
 
+.instructions strong{
+    display:block;
+    margin-top:5px;
+}
 
-/* ==============================
-   MOBILE VERSION
-============================== */
+/* =========================
+   PHONE ACTIVITY
+   ========================= */
 
-.mobile-activity{
+.phone-activity{
     display:none;
 }
 
-.mobile-title{
-    font-size:22px;
-    font-weight:bold;
-    margin-bottom:8px;
+.phone-question{
+    background:#eadbd8;
+    border-radius:12px;
+    padding:15px;
+    margin:12px auto;
+    max-width:500px;
 }
 
-.mobile-instruction{
-    font-size:14px;
-    font-weight:bold;
-    margin-bottom:20px;
-}
-
-
-/* MOBILE NUMBERS */
-
-.mobile-number-area{
-    max-width:360px;
-    margin:0 auto;
-}
-
-.mobile-number-row{
+.phone-number{
+    width:42px;
+    height:42px;
+    margin:0 auto 8px;
+    border-radius:50%;
+    background:#754700;
+    color:white;
     display:flex;
+    align-items:center;
     justify-content:center;
-    margin:10px 0;
-}
-
-.mobile-number-button{
-    width:52px;
-    height:45px;
-
-    background:white;
-
-    border:2px solid #754700;
-    border-radius:8px;
-
-    color:#754700;
-
     font-size:20px;
     font-weight:bold;
-
-    cursor:pointer;
 }
 
-.mobile-number-button.selected{
-    background:#754700;
-    color:white;
-}
-
-.mobile-number-button.matched{
-    background:#68c86d;
-    color:white;
-    border-color:#68c86d;
-}
-
-
-/* MOBILE GROUPS */
-
-.mobile-groups-title{
-    margin-top:25px;
+.phone-question-title{
+    font-weight:bold;
     margin-bottom:10px;
-    font-weight:bold;
 }
 
-.mobile-groups{
-    max-width:360px;
-    margin:0 auto;
-
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+.phone-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
 }
 
-.mobile-group{
+.phone-option{
     min-height:55px;
-
-    background:white;
-
-    border:2px solid #754700;
+    border:2px solid #68c86b;
     border-radius:8px;
-
+    background:#f4fff4;
     display:flex;
-    justify-content:center;
     align-items:center;
-
-    font-size:25px;
-
+    justify-content:center;
+    gap:6px;
+    font-size:24px;
     cursor:pointer;
-
-    transition:
-        background .2s,
-        border .2s,
-        transform .15s;
+    user-select:none;
+    transition:0.15s;
 }
 
-.mobile-group:active{
-    transform:scale(.97);
+.phone-option:active{
+    transform:scale(0.96);
 }
 
-.mobile-group.correct{
-    background:#d9f4dc;
-    border-color:#60b867;
+.phone-option.selected-correct{
+    background:#bdeabd;
+    border-color:#43a047;
 }
 
-.mobile-group.wrong{
-    background:#ffd5d5;
-    border-color:#d95353;
+.phone-option.selected-wrong{
+    background:#ffd1d1;
+    border-color:#e57373;
 }
 
+/* =========================
+   BUTTONS
+   ========================= */
 
-/* ==============================
-   BUTTONS / MESSAGE
-============================== */
-
-.action-button{
+.buttons{
     margin-top:20px;
+}
 
+.btn{
     background:#754700;
     color:white;
-
-    border:none;
+    border:0;
     border-radius:8px;
-
-    padding:12px 20px;
-
+    padding:11px 18px;
+    margin:4px;
     font-weight:bold;
-
     cursor:pointer;
 }
 
-#message{
-    min-height:25px;
-
-    margin-top:15px;
-
-    font-weight:bold;
+.btn:hover{
+    opacity:0.9;
 }
 
+.result{
+    min-height:28px;
+    margin:15px auto;
+    font-weight:bold;
+    font-size:16px;
+}
 
-/* ==============================
-   PHONE ONLY
-============================== */
+/* =========================
+   PHONE RESPONSIVE MODE
+   ========================= */
 
-@media(max-width:600px){
+@media (max-width:767px){
 
     .page{
-        padding:15px;
+        padding:12px;
     }
 
-    .monkey{
-        font-size:35px;
+    .page-image{
+        margin-bottom:18px;
     }
 
-    h1{
-        font-size:28px;
+    .activity-title{
+        font-size:20px;
     }
 
-    .subtitle{
-        font-size:14px;
-        margin-bottom:20px;
+    .activity-subtitle{
+        font-size:12px;
     }
 
+    /* Hide drag-and-drop on phone */
     .desktop-activity{
         display:none;
     }
 
-    .mobile-activity{
+    /* Show phone tap activity */
+    .phone-activity{
         display:block;
     }
 
-}
-
-
-/* ==============================
-   TABLET
-   KEEP DRAG VERSION
-============================== */
-
-@media(min-width:601px){
-
-    .desktop-activity{
-        display:block;
+    .instructions{
+        font-size:12px;
+        margin-top:15px;
     }
 
-    .mobile-activity{
-        display:none;
+    .phone-question{
+        padding:12px;
     }
 
+    .phone-options{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .phone-option{
+        min-height:50px;
+        font-size:22px;
+    }
+
+    .btn{
+        font-size:12px;
+        padding:9px 14px;
+    }
 }
 
 </style>
@@ -388,134 +335,141 @@ h1{
 
 <div class="page">
 
-    <!-- HEADER -->
+    <!-- PRINTABLE / VISUAL PAGE -->
+    <img
+        src="milos-page-4.png"
+        alt="Match the Numbers"
+        class="page-image"
+    >
 
-    <div class="monkey">🐒</div>
+    <h2 class="activity-title">
+        🔢 Match the Numbers Activity
+    </h2>
 
-    <h1>MATCH THE NUMBERS!</h1>
-
-    <div class="subtitle">
+    <p class="activity-subtitle">
         Match each number with the correct group of objects.
-    </div>
+    </p>
 
 
-    <!-- ==================================================
+    <!-- =====================================================
          PC / LAPTOP / TABLET VERSION
-    =================================================== -->
+         ===================================================== -->
 
     <div class="desktop-activity">
 
         <div class="match-board">
 
-            <!-- NUMBERS -->
+            <div class="board-head">
+                <div>Numbers</div>
+                <div>Object Groups</div>
+            </div>
 
-            <div>
 
-                <div class="column-title">
-                    Numbers
+            <!-- NUMBER 1 -->
+            <div class="match-row">
+
+                <div
+                    class="number-card"
+                    data-number="1"
+                    id="number1"
+                >
+                    1
                 </div>
 
-                <div class="number-list">
-
-                    <div class="drag-number"
-                         data-number="1">
-                        1
-                    </div>
-
-                    <div class="drag-number"
-                         data-number="2">
-                        2
-                    </div>
-
-                    <div class="drag-number"
-                         data-number="3">
-                        3
-                    </div>
-
-                    <div class="drag-number"
-                         data-number="4">
-                        4
-                    </div>
-
-                    <div class="drag-number"
-                         data-number="5">
-                        5
-                    </div>
-
+                <div
+                    class="drop-zone"
+                    data-answer="2"
+                    id="group2"
+                >
+                    🐰 🐰
                 </div>
 
             </div>
 
 
-            <!-- OBJECT GROUPS -->
+            <!-- NUMBER 2 -->
+            <div class="match-row">
 
-            <div>
-
-                <div class="column-title">
-                    Object Groups
+                <div
+                    class="number-card"
+                    data-number="2"
+                    id="number2"
+                >
+                    2
                 </div>
 
-                <div class="group-list">
+                <div
+                    class="drop-zone"
+                    data-answer="4"
+                    id="group4"
+                >
+                    🌸 🌸 🌸 🌸
+                </div>
 
-                    <!-- 2 RABBITS -->
-
-                    <div class="object-group"
-                         data-answer="2">
-
-                        <span class="object">🐰</span>
-                        <span class="object">🐰</span>
-
-                    </div>
+            </div>
 
 
-                    <!-- 4 FLOWERS -->
+            <!-- NUMBER 3 -->
+            <div class="match-row">
 
-                    <div class="object-group"
-                         data-answer="4">
+                <div
+                    class="number-card"
+                    data-number="3"
+                    id="number3"
+                >
+                    3
+                </div>
 
-                        <span class="object">🌸</span>
-                        <span class="object">🌸</span>
-                        <span class="object">🌸</span>
-                        <span class="object">🌸</span>
+                <div
+                    class="drop-zone"
+                    data-answer="5"
+                    id="group5"
+                >
+                    🐟 🐟 🐟 🐟 🐟
+                </div>
 
-                    </div>
-
-
-                    <!-- 5 FISH -->
-
-                    <div class="object-group"
-                         data-answer="5">
-
-                        <span class="object">🐟</span>
-                        <span class="object">🐟</span>
-                        <span class="object">🐟</span>
-                        <span class="object">🐟</span>
-                        <span class="object">🐟</span>
-
-                    </div>
+            </div>
 
 
-                    <!-- 1 BIRD -->
+            <!-- NUMBER 4 -->
+            <div class="match-row">
 
-                    <div class="object-group"
-                         data-answer="1">
+                <div
+                    class="number-card"
+                    data-number="4"
+                    id="number4"
+                >
+                    4
+                </div>
 
-                        <span class="object">🐦</span>
+                <div
+                    class="drop-zone"
+                    data-answer="1"
+                    id="group1"
+                >
+                    🐦
+                </div>
 
-                    </div>
+            </div>
 
 
-                    <!-- 3 BUTTERFLIES -->
+            <!-- NUMBER 5 -->
+            <div class="match-row">
 
-                    <div class="object-group"
-                         data-answer="3">
+                <div
+                    class="number-card"
+                    data-number="5"
+                    id="number5"
+                >
+                    5
+                </div>
 
-                        <span class="object">🦋</span>
-                        <span class="object">🦋</span>
-                        <span class="object">🦋</span>
-
-                    </div>
-
+                <div
+                    class="drop-zone"
+                    data-answer="3"
+                    id="group3"
+                >
+                    🦋 🦋 🦋
                 </div>
 
             </div>
@@ -525,10 +479,10 @@ h1{
 
         <div class="instructions">
 
-            For the printable version:<br>
-            Draw a line to match each number with the correct group.<br><br>
+            <strong>For the printable version:</strong>
+            Draw a line to match each number with the correct group.
 
-            For the interactive version:<br>
+            <strong>For the interactive version:</strong>
             Drag each number to the group with the same quantity.
 
         </div>
@@ -536,759 +490,718 @@ h1{
     </div>
 
 
-    <!-- ==================================================
+    <!-- =====================================================
          PHONE VERSION
-    =================================================== -->
+         RANDOMIZED TAP OPTIONS
+         ===================================================== -->
 
-    <div class="mobile-activity">
+    <div class="phone-activity">
 
-        <div class="mobile-title">
-            🔢 Match the Numbers
-        </div>
+        <div class="phone-question" data-number="1">
 
-        <div class="mobile-instruction">
-            Tap a number, then tap the matching group.
-        </div>
+            <div class="phone-number">1</div>
 
-
-        <!-- NUMBERS -->
-
-        <div>
-            <strong>Numbers</strong>
-        </div>
-
-        <div class="mobile-number-area">
-
-            <div class="mobile-number-row">
-                <button class="mobile-number-button"
-                        data-number="1">
-                    1
-                </button>
+            <div class="phone-question-title">
+                Which group has 1 object?
             </div>
 
-            <div class="mobile-number-row">
-                <button class="mobile-number-button"
-                        data-number="2">
-                    2
-                </button>
-            </div>
-
-            <div class="mobile-number-row">
-                <button class="mobile-number-button"
-                        data-number="3">
-                    3
-                </button>
-            </div>
-
-            <div class="mobile-number-row">
-                <button class="mobile-number-button"
-                        data-number="4">
-                    4
-                </button>
-            </div>
-
-            <div class="mobile-number-row">
-                <button class="mobile-number-button"
-                        data-number="5">
-                    5
-                </button>
-            </div>
+            <div class="phone-options"></div>
 
         </div>
 
 
-        <!-- RANDOMIZED OBJECT GROUPS -->
+        <div class="phone-question" data-number="2">
 
-        <div class="mobile-groups-title">
-            Object Groups
+            <div class="phone-number">2</div>
+
+            <div class="phone-question-title">
+                Which group has 2 objects?
+            </div>
+
+            <div class="phone-options"></div>
+
         </div>
 
-        <div id="mobileGroups"
-             class="mobile-groups">
+
+        <div class="phone-question" data-number="3">
+
+            <div class="phone-number">3</div>
+
+            <div class="phone-question-title">
+                Which group has 3 objects?
+            </div>
+
+            <div class="phone-options"></div>
+
+        </div>
+
+
+        <div class="phone-question" data-number="4">
+
+            <div class="phone-number">4</div>
+
+            <div class="phone-question-title">
+                Which group has 4 objects?
+            </div>
+
+            <div class="phone-options"></div>
+
+        </div>
+
+
+        <div class="phone-question" data-number="5">
+
+            <div class="phone-number">5</div>
+
+            <div class="phone-question-title">
+                Which group has 5 objects?
+            </div>
+
+            <div class="phone-options"></div>
+
         </div>
 
     </div>
 
 
-    <!-- MESSAGE -->
-
-    <div id="message"></div>
-
-
-    <!-- RESET -->
-
-    <button class="action-button"
-            onclick="resetActivity()">
-
-        RESET ACTIVITY
-
-    </button>
+    <!-- RESULT -->
+    <div id="result" class="result"></div>
 
 
-    <!-- NEXT -->
+    <!-- BUTTONS -->
+    <div class="buttons">
 
-    <button id="nextButton"
-            class="action-button"
-            style="display:none;"
-            onclick="location.href='milos-page-5.html'">
+        <button
+            class="btn"
+            onclick="resetActivity()"
+        >
+            RESET ACTIVITY
+        </button>
 
-        NEXT →
+        <button
+            class="btn"
+            id="nextButton"
+            onclick="location.href='milos-page-5.html'"
+        >
+            NEXT →
+        </button>
 
-    </button>
+    </div>
 
 </div>
 
 
 <script>
 
-/* =========================================================
+/* ==========================================================
    DATA
-========================================================= */
+   ========================================================== */
 
-const objectGroups = [
+/*
+   Each number corresponds to a group containing the same
+   quantity.
+
+   1 = 🐦
+   2 = 🐰 🐰
+   3 = 🦋 🦋 🦋
+   4 = 🌸 🌸 🌸 🌸
+   5 = 🐟 🐟 🐟 🐟 🐟
+*/
+
+const groups = [
 
     {
-        answer:1,
-        objects:["🐦"]
+        quantity:1,
+        objects:"🐦"
     },
 
     {
-        answer:2,
-        objects:["🐰","🐰"]
+        quantity:2,
+        objects:"🐰 🐰"
     },
 
     {
-        answer:3,
-        objects:["🦋","🦋","🦋"]
+        quantity:3,
+        objects:"🦋 🦋 🦋"
     },
 
     {
-        answer:4,
-        objects:["🌸","🌸","🌸","🌸"]
+        quantity:4,
+        objects:"🌸 🌸 🌸 🌸"
     },
 
     {
-        answer:5,
-        objects:["🐟","🐟","🐟","🐟","🐟"]
+        quantity:5,
+        objects:"🐟 🐟 🐟 🐟 🐟"
     }
 
 ];
 
 
-/* =========================================================
-   DESKTOP / LAPTOP / TABLET
-   CUSTOM POINTER DRAGGING
+/* ==========================================================
+   PHONE RANDOMIZER
+   ========================================================== */
 
-   This works with:
-   - Mouse
-   - Laptop touchpad
-   - Tablet touchscreen
-========================================================= */
+function shuffle(array){
 
-let activeNumber = null;
-let dragStarted = false;
-let desktopMatches = new Set();
+    let shuffled = [...array];
+
+    for(let i = shuffled.length - 1; i > 0; i--){
+
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
+
+        [shuffled[i], shuffled[j]] =
+        [shuffled[j], shuffled[i]];
+
+    }
+
+    return shuffled;
+}
 
 
-const numberCards =
-    document.querySelectorAll(".drag-number");
+function createPhoneActivity(){
 
-const objectGroupsDesktop =
-    document.querySelectorAll(".object-group");
+    const questions =
+        document.querySelectorAll(".phone-question");
 
 
-numberCards.forEach(card => {
+    questions.forEach(question => {
 
-    card.addEventListener(
-        "pointerdown",
-        startDrag
-    );
+        const correctNumber =
+            Number(question.dataset.number);
 
-});
+        const optionContainer =
+            question.querySelector(".phone-options");
+
+
+        optionContainer.innerHTML = "";
+
+
+        /*
+           SHUFFLE THE FIVE OBJECT GROUPS.
+
+           This means the choices will NOT appear
+           in the same order as 1,2,3,4,5.
+        */
+
+        const randomizedGroups =
+            shuffle(groups);
+
+
+        randomizedGroups.forEach(group => {
+
+            const option =
+                document.createElement("div");
+
+            option.className =
+                "phone-option";
+
+            option.dataset.quantity =
+                group.quantity;
+
+            option.innerHTML =
+                group.objects;
+
+
+            option.addEventListener(
+                "click",
+                function(){
+
+                    /*
+                       Remove previous selection
+                    */
+
+                    optionContainer
+                        .querySelectorAll(".phone-option")
+                        .forEach(item => {
+
+                            item.classList.remove(
+                                "selected-correct"
+                            );
+
+                            item.classList.remove(
+                                "selected-wrong"
+                            );
+
+                        });
+
+
+                    /*
+                       Check answer
+                    */
+
+                    if(group.quantity === correctNumber){
+
+                        option.classList.add(
+                            "selected-correct"
+                        );
+
+                    }else{
+
+                        option.classList.add(
+                            "selected-wrong"
+                        );
+
+                    }
+
+                    checkPhoneCompletion();
+
+                }
+            );
+
+
+            optionContainer.appendChild(option);
+
+        });
+
+    });
+
+}
+
+
+/* ==========================================================
+   CHECK PHONE ACTIVITY
+   ========================================================== */
+
+function checkPhoneCompletion(){
+
+    const questions =
+        document.querySelectorAll(".phone-question");
+
+    let allAnswered = true;
+    let allCorrect = true;
+
+
+    questions.forEach(question => {
+
+        const selected =
+            question.querySelector(
+                ".phone-option.selected-correct, .phone-option.selected-wrong"
+            );
+
+
+        if(!selected){
+
+            allAnswered = false;
+
+        }else{
+
+            if(
+                !selected.classList.contains(
+                    "selected-correct"
+                )
+            ){
+
+                allCorrect = false;
+
+            }
+
+        }
+
+    });
+
+
+    const result =
+        document.getElementById("result");
+
+
+    if(!allAnswered){
+
+        result.textContent =
+            "Choose an answer for each number. 😊";
+
+        return;
+
+    }
+
+
+    if(allCorrect){
+
+        result.textContent =
+            "🎉 Excellent! You matched all 5 correctly!";
+
+    }else{
+
+        result.textContent =
+            "😊 Almost! Check the answers marked in red and try again.";
+
+    }
+
+}
+
+
+/* ==========================================================
+   DESKTOP / LAPTOP / TABLET DRAGGING
+   POINTER-BASED DRAGGING
+   ========================================================== */
+
+let activeDrag = null;
+let dragCopy = null;
+
+
+document
+    .querySelectorAll(".number-card")
+    .forEach(numberCard => {
+
+
+        numberCard.addEventListener(
+            "pointerdown",
+            startDrag
+        );
+
+    });
 
 
 function startDrag(event){
 
-    if(
-        this.classList.contains("correct")
-    ){
-        return;
-    }
+    /*
+       Prevent browser scrolling while dragging.
+    */
 
-    activeNumber =
-        Number(this.dataset.number);
+    event.preventDefault();
 
-    dragStarted = true;
 
-    this.classList.add("dragging");
+    const number =
+        this.dataset.number;
+
+
+    activeDrag = {
+
+        number:number,
+
+        element:this,
+
+        startX:event.clientX,
+
+        startY:event.clientY
+
+    };
+
 
     /*
-       Prevent scrolling while dragging
-       on tablets.
+       Create floating copy
     */
+
+    dragCopy =
+        document.createElement("div");
+
+    dragCopy.className =
+        "drag-copy";
+
+    dragCopy.textContent =
+        number;
+
+
+    document.body.appendChild(
+        dragCopy
+    );
+
+
+    moveDrag(event);
+
 
     this.setPointerCapture(
         event.pointerId
     );
 
-    objectGroupsDesktop.forEach(group => {
 
-        group.classList.remove(
-            "drop-target"
-        );
-
-    });
-
-}
-
-
-document.addEventListener(
-    "pointermove",
-    function(event){
-
-        if(!dragStarted){
-            return;
-        }
-
-        const element =
-            document.elementFromPoint(
-                event.clientX,
-                event.clientY
-            );
-
-        objectGroupsDesktop.forEach(group => {
-
-            group.classList.remove(
-                "drop-target"
-            );
-
-        });
-
-
-        if(element){
-
-            const group =
-                element.closest(
-                    ".object-group"
-                );
-
-            if(
-                group &&
-                !group.classList.contains("correct")
-            ){
-
-                group.classList.add(
-                    "drop-target"
-                );
-
-            }
-
-        }
-
-    }
-);
-
-
-document.addEventListener(
-    "pointerup",
-    function(event){
-
-        if(!dragStarted){
-            return;
-        }
-
-        dragStarted = false;
-
-
-        numberCards.forEach(card => {
-
-            card.classList.remove(
-                "dragging"
-            );
-
-        });
-
-
-        objectGroupsDesktop.forEach(group => {
-
-            group.classList.remove(
-                "drop-target"
-            );
-
-        });
-
-
-        const element =
-            document.elementFromPoint(
-                event.clientX,
-                event.clientY
-            );
-
-
-        if(!element){
-            activeNumber = null;
-            return;
-        }
-
-
-        const group =
-            element.closest(
-                ".object-group"
-            );
-
-
-        if(
-            group &&
-            !group.classList.contains("correct")
-        ){
-
-            const answer =
-                Number(group.dataset.answer);
-
-
-            if(answer === activeNumber){
-
-                group.classList.add(
-                    "correct"
-                );
-
-
-                const number =
-                    document.querySelector(
-                        '.drag-number[data-number="' +
-                        activeNumber +
-                        '"]'
-                    );
-
-
-                number.classList.add(
-                    "correct"
-                );
-
-
-                desktopMatches.add(
-                    activeNumber
-                );
-
-
-                showMessage(
-                    "✅ Correct!"
-                );
-
-
-                if(
-                    desktopMatches.size === 5
-                ){
-
-                    showMessage(
-                        "🎉 Excellent! You matched all 5 correctly!"
-                    );
-
-                    document.getElementById(
-                        "nextButton"
-                    ).style.display =
-                        "inline-block";
-
-                }
-
-            }
-            else{
-
-                showMessage(
-                    "❌ Try again. Find the group with the same quantity."
-                );
-
-            }
-
-        }
-
-
-        activeNumber = null;
-
-    }
-);
-
-
-/* =========================================================
-   MOBILE VERSION
-========================================================= */
-
-let selectedNumber = null;
-
-let mobileMatches = new Set();
-
-
-/* CREATE RANDOM GROUPS */
-
-function createMobileGroups(){
-
-    const container =
-        document.getElementById(
-            "mobileGroups"
-        );
-
-
-    container.innerHTML = "";
-
-
-    /*
-       IMPORTANT:
-       Copy the array first.
-       Then shuffle the copy.
-
-       This means the order will be different
-       every time the page loads or RESET is pressed.
-    */
-
-    const shuffled =
-        [...objectGroups];
-
-
-    /*
-       Fisher-Yates shuffle
-       gives proper random ordering.
-    */
-
-    for(
-        let i = shuffled.length - 1;
-        i > 0;
-        i--
-    ){
-
-        const j =
-            Math.floor(
-                Math.random() * (i + 1)
-            );
-
-
-        [
-            shuffled[i],
-            shuffled[j]
-        ] =
-        [
-            shuffled[j],
-            shuffled[i]
-        ];
-
-    }
-
-
-    shuffled.forEach(group => {
-
-        const div =
-            document.createElement(
-                "div"
-            );
-
-
-        div.className =
-            "mobile-group";
-
-
-        div.dataset.answer =
-            group.answer;
-
-
-        group.objects.forEach(object => {
-
-            const span =
-                document.createElement(
-                    "span"
-                );
-
-
-            span.className =
-                "object";
-
-
-            span.textContent =
-                object;
-
-
-            div.appendChild(span);
-
-        });
-
-
-        div.addEventListener(
-            "click",
-            function(){
-
-                checkMobileGroup(
-                    this
-                );
-
-            }
-        );
-
-
-        container.appendChild(div);
-
-    });
-
-}
-
-
-/* =========================================================
-   MOBILE NUMBER SELECTION
-========================================================= */
-
-document.querySelectorAll(
-    ".mobile-number-button"
-).forEach(button => {
-
-    button.addEventListener(
-        "click",
-        function(){
-
-            const number =
-                Number(
-                    this.dataset.number
-                );
-
-
-            if(
-                mobileMatches.has(number)
-            ){
-                return;
-            }
-
-
-            document.querySelectorAll(
-                ".mobile-number-button"
-            ).forEach(btn => {
-
-                btn.classList.remove(
-                    "selected"
-                );
-
-            });
-
-
-            this.classList.add(
-                "selected"
-            );
-
-
-            selectedNumber =
-                number;
-
-
-            showMessage(
-                "Now tap the matching object group."
-            );
-
-        }
+    this.addEventListener(
+        "pointermove",
+        moveDrag
     );
 
-});
+
+    this.addEventListener(
+        "pointerup",
+        endDrag
+    );
 
 
-/* =========================================================
-   MOBILE GROUP CHECK
-========================================================= */
+    this.addEventListener(
+        "pointercancel",
+        endDrag
+    );
 
-function checkMobileGroup(group){
+}
 
-    if(selectedNumber === null){
 
-        showMessage(
-            "👆 First tap a number."
-        );
+function moveDrag(event){
+
+    if(!activeDrag || !dragCopy){
 
         return;
 
     }
 
 
-    if(
-        group.classList.contains("correct")
-    ){
-        return;
-    }
+    dragCopy.style.left =
+        (event.clientX - 29) + "px";
 
 
-    const answer =
-        Number(
-            group.dataset.answer
-        );
-
-
-    if(
-        answer === selectedNumber
-    ){
-
-        group.classList.add(
-            "correct"
-        );
-
-
-        const button =
-            document.querySelector(
-                '.mobile-number-button[data-number="' +
-                selectedNumber +
-                '"]'
-            );
-
-
-        button.classList.remove(
-            "selected"
-        );
-
-
-        button.classList.add(
-            "matched"
-        );
-
-
-        mobileMatches.add(
-            selectedNumber
-        );
-
-
-        selectedNumber = null;
-
-
-        if(
-            mobileMatches.size === 5
-        ){
-
-            showMessage(
-                "🎉 Excellent! You matched all 5 correctly!"
-            );
-
-
-            document.getElementById(
-                "nextButton"
-            ).style.display =
-                "inline-block";
-
-        }
-        else{
-
-            showMessage(
-                "✅ Correct! Choose another number."
-            );
-
-        }
-
-    }
-    else{
-
-        group.classList.add(
-            "wrong"
-        );
-
-
-        showMessage(
-            "❌ Not quite. Try another group."
-        );
-
-
-        setTimeout(
-            function(){
-
-                group.classList.remove(
-                    "wrong"
-                );
-
-            },
-            600
-        );
-
-    }
-
-}
-
-
-/* =========================================================
-   MESSAGE
-========================================================= */
-
-function showMessage(text){
-
-    document.getElementById(
-        "message"
-    ).textContent = text;
-
-}
-
-
-/* =========================================================
-   RESET EVERYTHING
-========================================================= */
-
-function resetActivity(){
-
-    /* DESKTOP */
-
-    desktopMatches.clear();
-
-
-    numberCards.forEach(card => {
-
-        card.classList.remove(
-            "correct",
-            "dragging"
-        );
-
-    });
-
-
-    objectGroupsDesktop.forEach(group => {
-
-        group.classList.remove(
-            "correct",
-            "drop-target"
-        );
-
-    });
-
-
-    /* MOBILE */
-
-    selectedNumber = null;
-
-    mobileMatches.clear();
-
-
-    document.querySelectorAll(
-        ".mobile-number-button"
-    ).forEach(button => {
-
-        button.classList.remove(
-            "selected",
-            "matched"
-        );
-
-    });
+    dragCopy.style.top =
+        (event.clientY - 29) + "px";
 
 
     /*
-       RANDOMIZE AGAIN
+       Find the element underneath
     */
 
-    createMobileGroups();
-
-
-    document.getElementById(
-        "nextButton"
-    ).style.display =
+    dragCopy.style.display =
         "none";
 
 
-    showMessage(
-        "🔄 Activity reset. Try again!"
-    );
+    const underneath =
+        document.elementFromPoint(
+            event.clientX,
+            event.clientY
+        );
+
+
+    dragCopy.style.display =
+        "flex";
+
+
+    /*
+       Highlight drop zone
+    */
+
+    document
+        .querySelectorAll(".drop-zone")
+        .forEach(zone => {
+
+            zone.classList.remove(
+                "hover"
+            );
+
+        });
+
+
+    const zone =
+        underneath &&
+        underneath.closest(".drop-zone");
+
+
+    if(zone){
+
+        zone.classList.add(
+            "hover"
+        );
+
+    }
 
 }
 
 
-/* =========================================================
-   START MOBILE ACTIVITY
-========================================================= */
+function endDrag(event){
 
-createMobileGroups();
+    if(!activeDrag){
+
+        return;
+
+    }
+
+
+    /*
+       Find drop target
+    */
+
+    dragCopy.style.display =
+        "none";
+
+
+    const target =
+        document.elementFromPoint(
+            event.clientX,
+            event.clientY
+        );
+
+
+    dragCopy.style.display =
+        "flex";
+
+
+    const zone =
+        target &&
+        target.closest(".drop-zone");
+
+
+    document
+        .querySelectorAll(".drop-zone")
+        .forEach(item => {
+
+            item.classList.remove(
+                "hover"
+            );
+
+        });
+
+
+    const number =
+        Number(activeDrag.number);
+
+
+    const result =
+        document.getElementById("result");
+
+
+    if(zone){
+
+        const answer =
+            Number(zone.dataset.answer);
+
+
+        if(number === answer){
+
+            zone.classList.add(
+                "correct"
+            );
+
+
+            activeDrag.element.style.visibility =
+                "hidden";
+
+
+            result.textContent =
+                "✅ Correct! Keep going!";
+
+
+            checkDesktopCompletion();
+
+        }else{
+
+            zone.classList.add(
+                "wrong"
+            );
+
+
+            result.textContent =
+                "😊 Try again!";
+
+
+            setTimeout(() => {
+
+                zone.classList.remove(
+                    "wrong"
+                );
+
+            },700);
+
+        }
+
+    }
+
+
+    if(dragCopy){
+
+        dragCopy.remove();
+
+    }
+
+
+    dragCopy = null;
+    activeDrag = null;
+
+}
+
+
+function checkDesktopCompletion(){
+
+    const numbers =
+        document.querySelectorAll(
+            ".number-card"
+        );
+
+
+    let completed = 0;
+
+
+    numbers.forEach(number => {
+
+        if(
+            number.style.visibility ===
+            "hidden"
+        ){
+
+            completed++;
+
+        }
+
+    });
+
+
+    const result =
+        document.getElementById("result");
+
+
+    if(completed === 5){
+
+        result.textContent =
+            "🎉 Excellent! You matched all 5 correctly!";
+
+    }
+
+}
+
+
+/* ==========================================================
+   RESET
+   ========================================================== */
+
+function resetActivity(){
+
+    /*
+       Reset desktop
+    */
+
+    document
+        .querySelectorAll(".number-card")
+        .forEach(number => {
+
+            number.style.visibility =
+                "visible";
+
+        });
+
+
+    document
+        .querySelectorAll(".drop-zone")
+        .forEach(zone => {
+
+            zone.classList.remove(
+                "correct"
+            );
+
+            zone.classList.remove(
+                "wrong"
+            );
+
+            zone.classList.remove(
+                "hover"
+            );
+
+        });
+
+
+    /*
+       Reset phone and RANDOMIZE AGAIN
+    */
+
+    createPhoneActivity();
+
+
+    document.getElementById("result")
+        .textContent = "";
+
+}
+
+
+/* ==========================================================
+   START PHONE ACTIVITY
+   ========================================================== */
+
+createPhoneActivity();
 
 </script>
 
