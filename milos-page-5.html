@@ -1,1 +1,602 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Put the Numbers in Order</title><style>body{margin:0;background:#fffaf2;font-family:Arial,sans-serif;text-align:center;color:#754700}.page{max-width:1024px;margin:auto;padding:20px}.canva-page{width:100%;display:block}.activity{padding:25px 10px}.number-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:800px;margin:25px auto}.number-button,.answer-box{width:62px;height:62px;border:0;border-radius:10px;background:#eadbd8;color:#754700;font-size:25px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center}.number-button{cursor:pointer}.number-button.used{opacity:.45}.answers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px auto;max-width:900px}.answer-box{width:55px;height:55px}.message{min-height:28px;font-size:19px;font-weight:bold;margin:15px}.btn{background:#754700;color:#fff;border:0;border-radius:10px;padding:13px 25px;font-size:17px;font-weight:bold;cursor:pointer;margin:5px}.next{display:none}</style></head><body><div class="page"><img src="milos-page-5.png" alt="Put the Numbers in Order" class="canva-page"><section class="activity"><h2>🔢 Number Ordering Activity</h2><p>Click the numbers in the correct order from 1 to 10.</p><div class="number-buttons" id="buttons"></div><div><strong>Your Answer:</strong></div><div class="answers" id="answers"></div><div id="message" class="message"></div><button class="btn" onclick="resetOrder()">RESET</button><button id="next" class="btn next" onclick="location.href='milos-page-6.html'">NEXT →</button></section></div><script>const shuffled=[7,2,1,9,5,10,4,8,3,6];let picked=[];const b=document.getElementById('buttons'),a=document.getElementById('answers');function build(){b.innerHTML='';a.innerHTML='';shuffled.forEach(n=>{let x=document.createElement('button');x.className='number-button';x.textContent=n;x.onclick=()=>select(n,x);b.appendChild(x)});for(let i=0;i<10;i++){let x=document.createElement('div');x.className='answer-box';a.appendChild(x)}}function select(n,el){if(picked.length>=10||el.classList.contains('used'))return;let expected=picked.length+1;if(n!==expected){document.getElementById('message').textContent='❌ Start with '+expected+'. Try again!';return}picked.push(n);el.classList.add('used');a.children[picked.length-1].textContent=n;document.getElementById('message').textContent=picked.length===10?'🎉 Perfect! You put all the numbers in order!':'✅ Correct!';if(picked.length===10)document.getElementById('next').style.display='inline-block'}function resetOrder(){picked=[];document.getElementById('message').textContent='';document.getElementById('next').style.display='none';build()}build()</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Put the Numbers in Order</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#fffaf2;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    color:#754700;
+}
+
+.page{
+    position:relative;
+    width:100%;
+    max-width:1024px;
+    margin:auto;
+    line-height:0;
+}
+
+.page-image{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+
+/* =========================
+   NUMBER BUTTONS
+   ========================= */
+
+.number-hotspot{
+    position:absolute;
+    border:0;
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    margin:0;
+
+    /*
+       Prevent ugly green/blue browser outlines
+    */
+    outline:none;
+
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+
+
+/* First row */
+
+.n7{
+    left:5.45%;
+    top:34.15%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n2{
+    left:23.9%;
+    top:34.15%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n1{
+    left:44.65%;
+    top:34.15%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n9{
+    left:63.55%;
+    top:34.15%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n5{
+    left:82.0%;
+    top:34.15%;
+    width:10.65%;
+    height:7.55%;
+}
+
+
+/* Second row */
+
+.n10{
+    left:5.45%;
+    top:45.35%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n4{
+    left:23.9%;
+    top:45.35%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n8{
+    left:44.65%;
+    top:45.35%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n3{
+    left:63.55%;
+    top:45.35%;
+    width:10.65%;
+    height:7.55%;
+}
+
+.n6{
+    left:82.0%;
+    top:45.35%;
+    width:10.65%;
+    height:7.55%;
+}
+
+
+/* =========================
+   ANSWER NUMBERS
+   ========================= */
+
+.answer-number{
+    position:absolute;
+
+    width:7.8%;
+    height:5.8%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:clamp(16px,2.4vw,28px);
+    font-weight:bold;
+
+    color:#754700;
+
+    pointer-events:none;
+}
+
+
+/* Answer box positions */
+
+.answer1{
+    left:2.75%;
+    top:68.35%;
+}
+
+.answer2{
+    left:12.15%;
+    top:68.35%;
+}
+
+.answer3{
+    left:21.55%;
+    top:68.35%;
+}
+
+.answer4{
+    left:30.95%;
+    top:68.35%;
+}
+
+.answer5{
+    left:40.35%;
+    top:68.35%;
+}
+
+.answer6{
+    left:49.75%;
+    top:68.35%;
+}
+
+.answer7{
+    left:59.15%;
+    top:68.35%;
+}
+
+.answer8{
+    left:68.55%;
+    top:68.35%;
+}
+
+.answer9{
+    left:77.95%;
+    top:68.35%;
+}
+
+.answer10{
+    left:87.35%;
+    top:68.35%;
+}
+
+
+/* =========================
+   SELECTED NUMBER
+   ========================= */
+
+.number-hotspot.used{
+    cursor:default;
+}
+
+
+/* Optional subtle feedback */
+
+.number-hotspot.correct-click{
+    background:rgba(55,190,90,0.10);
+    border-radius:10px;
+}
+
+
+/* =========================
+   CONTROLS
+   ========================= */
+
+.controls{
+    padding:12px 10px 25px;
+    line-height:normal;
+}
+
+.message{
+    min-height:24px;
+    margin:5px 0 10px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.btn{
+    display:inline-block;
+    border:0;
+    background:#754700;
+    color:white;
+    padding:9px 18px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:3px;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+}
+
+.next{
+    display:none;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media(max-width:600px){
+
+    .message{
+        font-size:12px;
+    }
+
+    .btn{
+        font-size:11px;
+        padding:8px 14px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+    <!-- YOUR ORIGINAL PAGE IMAGE -->
+    <img
+        src="milos-page-5.png"
+        alt="Put the Numbers in Order"
+        class="page-image"
+    >
+
+
+    <!-- ==================================
+         INVISIBLE CLICKABLE NUMBER AREAS
+         ================================== -->
+
+    <button
+        class="number-hotspot n7"
+        data-number="7"
+        aria-label="7"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n2"
+        data-number="2"
+        aria-label="2"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n1"
+        data-number="1"
+        aria-label="1"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n9"
+        data-number="9"
+        aria-label="9"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n5"
+        data-number="5"
+        aria-label="5"
+        onclick="chooseNumber(this)"
+    ></button>
+
+
+    <button
+        class="number-hotspot n10"
+        data-number="10"
+        aria-label="10"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n4"
+        data-number="4"
+        aria-label="4"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n8"
+        data-number="8"
+        aria-label="8"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n3"
+        data-number="3"
+        aria-label="3"
+        onclick="chooseNumber(this)"
+    ></button>
+
+    <button
+        class="number-hotspot n6"
+        data-number="6"
+        aria-label="6"
+        onclick="chooseNumber(this)"
+    ></button>
+
+
+    <!-- ==================================
+         ANSWERS APPEAR INSIDE THE
+         EXISTING PRINTED BOXES
+         ================================== -->
+
+    <div class="answer-number answer1" id="answer1"></div>
+    <div class="answer-number answer2" id="answer2"></div>
+    <div class="answer-number answer3" id="answer3"></div>
+    <div class="answer-number answer4" id="answer4"></div>
+    <div class="answer-number answer5" id="answer5"></div>
+    <div class="answer-number answer6" id="answer6"></div>
+    <div class="answer-number answer7" id="answer7"></div>
+    <div class="answer-number answer8" id="answer8"></div>
+    <div class="answer-number answer9" id="answer9"></div>
+    <div class="answer-number answer10" id="answer10"></div>
+
+</div>
+
+
+<!-- ==================================
+     ONLY SMALL CONTROLS BELOW THE PAGE
+     ================================== -->
+
+<section class="controls">
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <button
+        class="btn"
+        onclick="resetOrder()"
+    >
+        RESET
+    </button>
+
+
+    <button
+        id="next"
+        class="btn next"
+        onclick="location.href='milos-page-6.html'"
+    >
+        NEXT →
+    </button>
+
+</section>
+
+
+<script>
+
+/* ==================================
+   GAME DATA
+   ================================== */
+
+const correctOrder = [
+    1,2,3,4,5,6,7,8,9,10
+];
+
+let currentPosition = 0;
+
+
+/* ==================================
+   WHEN A NUMBER IS CLICKED
+   ================================== */
+
+function chooseNumber(button){
+
+    /*
+       Do nothing if this number
+       has already been used.
+    */
+
+    if(button.classList.contains("used")){
+        return;
+    }
+
+
+    const number = Number(button.dataset.number);
+
+    const expected =
+        correctOrder[currentPosition];
+
+
+    /* ==============================
+       CORRECT NUMBER
+       ============================== */
+
+    if(number === expected){
+
+        currentPosition++;
+
+
+        /*
+           Put the number into the
+           corresponding answer box.
+        */
+
+        document.getElementById(
+            "answer" + currentPosition
+        ).textContent = number;
+
+
+        /*
+           Disable the number.
+        */
+
+        button.classList.add("used");
+
+        button.classList.add("correct-click");
+
+        button.disabled = true;
+
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "✅ Correct!";
+
+
+        /* ==========================
+           COMPLETED ALL 10
+           ========================== */
+
+        if(currentPosition === 10){
+
+            document.getElementById(
+                "message"
+            ).textContent =
+                "🎉 Perfect! You put all the numbers in order!";
+
+
+            document.getElementById(
+                "next"
+            ).style.display =
+                "inline-block";
+        }
+
+    }
+
+
+    /* ==============================
+       WRONG NUMBER
+       ============================== */
+
+    else{
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "😊 Try again! Click " + expected + " next.";
+
+    }
+
+}
+
+
+/* ==================================
+   RESET
+   ================================== */
+
+function resetOrder(){
+
+    currentPosition = 0;
+
+
+    /*
+       Clear answer boxes
+    */
+
+    for(let i = 1; i <= 10; i++){
+
+        document.getElementById(
+            "answer" + i
+        ).textContent = "";
+
+    }
+
+
+    /*
+       Enable all numbers again
+    */
+
+    const buttons =
+        document.querySelectorAll(
+            ".number-hotspot"
+        );
+
+    buttons.forEach(function(button){
+
+        button.disabled = false;
+
+        button.classList.remove(
+            "used"
+        );
+
+        button.classList.remove(
+            "correct-click"
+        );
+
+    });
+
+
+    /*
+       Clear message
+    */
+
+    document.getElementById(
+        "message"
+    ).textContent = "";
+
+
+    /*
+       Hide NEXT
+    */
+
+    document.getElementById(
+        "next"
+    ).style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
