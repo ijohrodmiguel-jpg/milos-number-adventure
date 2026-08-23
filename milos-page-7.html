@@ -1,1 +1,599 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Quick Counting Quiz</title><style>body{margin:0;background:#fffaf2;font-family:Arial,sans-serif;text-align:center;color:#754700}.page{max-width:1024px;margin:auto;padding:20px}.canva-page{width:100%;display:block}.quiz{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:800px;margin:25px auto}.question{background:#eadbd8;border-radius:15px;padding:18px;min-height:180px}.number{font-size:28px;font-weight:bold}.question-text{font-size:21px;font-weight:bold;margin:15px 0}.options{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.options label{background:#fff;border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:bold}.btn{background:#754700;color:#fff;border:0;border-radius:10px;padding:15px 28px;font-size:17px;font-weight:bold;cursor:pointer;margin:5px}.next{display:none}.result{margin:20px;min-height:28px;font-size:21px;font-weight:bold}@media(max-width:600px){.quiz{grid-template-columns:1fr}}</style></head><body><div class="page"><img src="milos-page-7.png" alt="Quick Counting Quiz" class="canva-page"><h2>🔢 Quick Counting Activity</h2><p>Look at the pictures above and choose the correct answer.</p><div class="quiz"><div class="question"><div class="number">1</div><div class="question-text">How many birds?</div><div class="options"><label><input type="radio" name="q1" value="2"> 2</label><label><input type="radio" name="q1" value="3"> 3</label><label><input type="radio" name="q1" value="4"> 4</label></div></div><div class="question"><div class="number">2</div><div class="question-text">How many rabbits?</div><div class="options"><label><input type="radio" name="q2" value="3"> 3</label><label><input type="radio" name="q2" value="4"> 4</label><label><input type="radio" name="q2" value="5"> 5</label></div></div><div class="question"><div class="number">3</div><div class="question-text">How many flowers?</div><div class="options"><label><input type="radio" name="q3" value="4"> 4</label><label><input type="radio" name="q3" value="5"> 5</label><label><input type="radio" name="q3" value="6"> 6</label></div></div><div class="question"><div class="number">4</div><div class="question-text">How many fish?</div><div class="options"><label><input type="radio" name="q4" value="5"> 5</label><label><input type="radio" name="q4" value="6"> 6</label><label><input type="radio" name="q4" value="7"> 7</label></div></div><div class="question"><div class="number">5</div><div class="question-text">How many butterflies?</div><div class="options"><label><input type="radio" name="q5" value="6"> 6</label><label><input type="radio" name="q5" value="7"> 7</label><label><input type="radio" name="q5" value="8"> 8</label></div></div></div><button class="btn" onclick="checkAnswers()">CHECK ANSWERS</button><button class="btn" onclick="resetQuiz()">RESET</button><div id="result" class="result"></div><button id="next" class="btn next" onclick="location.href='milos-page-8.html'">NEXT →</button></div><script>const correct=[3,4,5,6,7];function checkAnswers(){let all=true,ok=true;correct.forEach((v,i)=>{let x=document.querySelector('input[name=q'+(i+1)+']:checked');if(!x)all=false;else if(Number(x.value)!==v)ok=false});let r=document.getElementById('result'),n=document.getElementById('next');if(!all){r.textContent='Please answer all questions. 😊';n.style.display='none'}else if(ok){r.textContent='🎉 Excellent! All answers are correct!';n.style.display='inline-block'}else{r.textContent='😊 Almost! Check your answers and try again.';n.style.display='none'}}function resetQuiz(){document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.getElementById('result').textContent='';document.getElementById('next').style.display='none'}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quick Counting Quiz</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#fffaf2;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    color:#754700;
+}
+
+.page{
+    max-width:1024px;
+    margin:0 auto;
+    padding:20px;
+}
+
+.canva-page{
+    width:100%;
+    max-width:1024px;
+    height:auto;
+    display:block;
+    margin:0 auto;
+}
+
+/* INTERACTIVE ACTIVITY */
+
+.activity{
+    padding:30px 20px 40px;
+}
+
+.activity h2{
+    margin:0 0 8px;
+    font-size:26px;
+    color:#754700;
+}
+
+.activity p{
+    margin:0 0 25px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* QUIZ GRID */
+
+.quiz{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    max-width:800px;
+    margin:0 auto 25px;
+}
+
+.question{
+    background:#eadbd8;
+    border-radius:15px;
+    padding:20px;
+    min-height:180px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.question-number{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#754700;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.question-text{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.options{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.option{
+    min-width:52px;
+    height:42px;
+    padding:8px 14px;
+    background:white;
+    color:#754700;
+    border:2px solid #754700;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f4e8e4;
+}
+
+.option.selected{
+    background:#75c96b;
+    color:white;
+    border-color:#4b9e50;
+}
+
+.option.correct{
+    background:#75c96b;
+    color:white;
+    border-color:#4b9e50;
+}
+
+.option.incorrect{
+    background:#e57373;
+    color:white;
+    border-color:#c94f4f;
+}
+
+/* BUTTONS */
+
+.controls{
+    margin-top:20px;
+}
+
+.btn{
+    background:#754700;
+    color:white;
+    border:none;
+    border-radius:9px;
+    padding:12px 22px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:5px;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+
+.next{
+    display:none;
+}
+
+/* RESULT */
+
+.result{
+    min-height:30px;
+    margin:15px 0;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.score{
+    margin-top:8px;
+    font-size:17px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+    .quiz{
+        grid-template-columns:1fr;
+    }
+
+    .question{
+        min-height:160px;
+    }
+
+    .activity h2{
+        font-size:22px;
+    }
+
+    .question-text{
+        font-size:18px;
+    }
+
+    .option{
+        min-width:48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- PAGE 7 CANVA DESIGN -->
+    <img
+        src="milos-page-7.png"
+        alt="Quick Counting Quiz"
+        class="canva-page"
+    >
+
+    <!-- INTERACTIVE ACTIVITY -->
+    <section class="activity">
+
+        <h2>🔢 Quick Counting Activity</h2>
+
+        <p>
+            Look at the pictures above and choose the correct answer.
+        </p>
+
+        <div class="quiz">
+
+            <!-- QUESTION 1 -->
+            <div class="question" data-question="1" data-correct="3">
+
+                <div class="question-number">1</div>
+
+                <div class="question-text">
+                    How many birds?
+                </div>
+
+                <div class="options">
+
+                    <button class="option" data-value="2">2</button>
+                    <button class="option" data-value="3">3</button>
+                    <button class="option" data-value="4">4</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 2 -->
+            <div class="question" data-question="2" data-correct="4">
+
+                <div class="question-number">2</div>
+
+                <div class="question-text">
+                    How many rabbits?
+                </div>
+
+                <div class="options">
+
+                    <button class="option" data-value="3">3</button>
+                    <button class="option" data-value="4">4</button>
+                    <button class="option" data-value="5">5</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 3 -->
+            <div class="question" data-question="3" data-correct="5">
+
+                <div class="question-number">3</div>
+
+                <div class="question-text">
+                    How many flowers?
+                </div>
+
+                <div class="options">
+
+                    <button class="option" data-value="4">4</button>
+                    <button class="option" data-value="5">5</button>
+                    <button class="option" data-value="6">6</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 4 -->
+            <div class="question" data-question="4" data-correct="6">
+
+                <div class="question-number">4</div>
+
+                <div class="question-text">
+                    How many fish?
+                </div>
+
+                <div class="options">
+
+                    <button class="option" data-value="5">5</button>
+                    <button class="option" data-value="6">6</button>
+                    <button class="option" data-value="7">7</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION 5 -->
+            <div class="question" data-question="5" data-correct="7">
+
+                <div class="question-number">5</div>
+
+                <div class="question-text">
+                    How many butterflies?
+                </div>
+
+                <div class="options">
+
+                    <button class="option" data-value="6">6</button>
+                    <button class="option" data-value="7">7</button>
+                    <button class="option" data-value="8">8</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULT -->
+        <div id="result" class="result"></div>
+
+        <div id="score" class="score"></div>
+
+
+        <!-- CONTROLS -->
+        <div class="controls">
+
+            <button
+                class="btn"
+                onclick="checkAnswers()">
+                CHECK ANSWERS
+            </button>
+
+            <button
+                class="btn"
+                onclick="resetQuiz()">
+                RESET
+            </button>
+
+            <button
+                id="next"
+                class="btn next"
+                onclick="location.href='milos-page-8.html'">
+                NEXT →
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* ================================
+   QUIZ FUNCTIONALITY
+================================ */
+
+const questions = document.querySelectorAll(".question");
+
+let answers = {};
+
+
+/* SELECT AN ANSWER */
+
+questions.forEach(question => {
+
+    const options = question.querySelectorAll(".option");
+
+    options.forEach(option => {
+
+        option.addEventListener("click", function(){
+
+            /* Remove previous selection */
+            options.forEach(btn => {
+                btn.classList.remove("selected");
+                btn.classList.remove("correct");
+                btn.classList.remove("incorrect");
+            });
+
+            /* Select clicked answer */
+            this.classList.add("selected");
+
+            /* Save answer */
+            const questionNumber =
+                question.getAttribute("data-question");
+
+            const value =
+                Number(this.getAttribute("data-value"));
+
+            answers[questionNumber] = value;
+
+        });
+
+    });
+
+});
+
+
+/* CHECK ANSWERS */
+
+function checkAnswers(){
+
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach(question => {
+
+        const questionNumber =
+            question.getAttribute("data-question");
+
+        const correctAnswer =
+            Number(question.getAttribute("data-correct"));
+
+        const selectedAnswer =
+            answers[questionNumber];
+
+        const options =
+            question.querySelectorAll(".option");
+
+
+        /* Clear previous result colors */
+        options.forEach(option => {
+            option.classList.remove("correct");
+            option.classList.remove("incorrect");
+        });
+
+
+        /* No answer */
+        if(selectedAnswer === undefined){
+
+            unanswered++;
+
+            return;
+        }
+
+
+        /* Check answer */
+        if(selectedAnswer === correctAnswer){
+
+            score++;
+
+            options.forEach(option => {
+
+                if(
+                    Number(option.getAttribute("data-value"))
+                    === correctAnswer
+                ){
+
+                    option.classList.remove("selected");
+                    option.classList.add("correct");
+
+                }
+
+            });
+
+        }
+
+        else{
+
+            options.forEach(option => {
+
+                const value =
+                    Number(option.getAttribute("data-value"));
+
+
+                /* Show incorrect selected answer */
+                if(value === selectedAnswer){
+
+                    option.classList.remove("selected");
+                    option.classList.add("incorrect");
+
+                }
+
+
+                /* Show correct answer */
+                if(value === correctAnswer){
+
+                    option.classList.add("correct");
+
+                }
+
+            });
+
+        }
+
+    });
+
+
+    const result =
+        document.getElementById("result");
+
+    const scoreText =
+        document.getElementById("score");
+
+    const next =
+        document.getElementById("next");
+
+
+    /* UNANSWERED */
+
+    if(unanswered > 0){
+
+        result.textContent =
+            "Please answer all 5 questions. 😊";
+
+        scoreText.textContent =
+            "You still have " +
+            unanswered +
+            " question(s) to answer.";
+
+        next.style.display = "none";
+
+        return;
+    }
+
+
+    /* PERFECT SCORE */
+
+    if(score === 5){
+
+        result.textContent =
+            "🎉 Excellent! All answers are correct!";
+
+        scoreText.textContent =
+            "Score: 5 / 5";
+
+        next.style.display =
+            "inline-block";
+
+    }
+
+
+    /* NOT PERFECT */
+
+    else{
+
+        result.textContent =
+            "😊 Almost! Check the answers marked in red.";
+
+        scoreText.textContent =
+            "Score: " +
+            score +
+            " / 5";
+
+        next.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* RESET QUIZ */
+
+function resetQuiz(){
+
+    answers = {};
+
+    questions.forEach(question => {
+
+        const options =
+            question.querySelectorAll(".option");
+
+        options.forEach(option => {
+
+            option.classList.remove("selected");
+            option.classList.remove("correct");
+            option.classList.remove("incorrect");
+
+        });
+
+    });
+
+
+    document.getElementById("result").textContent = "";
+
+    document.getElementById("score").textContent = "";
+
+    document.getElementById("next").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
